@@ -2,7 +2,7 @@
 
 A Streamlit app to explore a MySQL server, run read-only SQL queries, and ask questions in plain English. Google Gemini converts each question into a MySQL query, which the app then runs and displays.
 
-![App screenshot](sqldbexplorer_editor.png)
+
 
 ## ✨ Features
 
