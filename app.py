@@ -1,7 +1,6 @@
 import streamlit as st 
-layout = "wide"
+st.set_page_config(page_title="MySQL Database Explorer", layout="wide")
 import pandas as pd
-import duckdb as db
 from google import genai
 import pymysql
 from sqlalchemy import create_engine, text
@@ -73,10 +72,11 @@ with engine.connect() as conn:
                     except Exception as e:
                         st.error(f"SQL Error {e}")
                 
-            client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
+            
         with tab3:
             st.subheader("ASK YOUR SQL AGENT QUESTIONS ABOUT THE DATA IN THE TABLES OF THE DATABASES")
             user_question = st.text_input("Ask a question about any table:")
+            client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
             if st.button("Generate queries and run SQL") and user_question:
                     prompt = f"""
                     You are an expert and trained MYSQL Database Assistant.
@@ -105,7 +105,7 @@ with engine.connect() as conn:
                     15. queries must strictly stay scoped to the single selected database  (`{selected_database}`). Never access system schemas (mysql, information_schema, sys, performance_schema), and only execute read-only SELECT statements"""
                     with st.spinner("Generating SQL Query ..."):
                         response = client.models.generate_content(
-                            model= "gemini-3.5-flash-lite",
+                            model= "gemini-2.5-flash",
                             contents= prompt
                         )                               
                     sql_query = response.text.strip().replace("```sql","").replace("```","").strip()
