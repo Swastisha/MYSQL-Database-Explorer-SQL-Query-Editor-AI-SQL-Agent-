@@ -53,14 +53,16 @@ A Streamlit app to explore a MySQL server, run read-only SQL queries, and ask qu
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Python 3.9 or higher
+- Python 3.14 (the version this app was developed and tested on)
 - A running MySQL server
 - A Google Gemini API key
 
 ### Installation
 ```bash
-git clone https://github.com/Swastisha/<MYSQL-Database-Explorer-SQL-Query-Editor-AI-SQL-Agent->.git
-cd <repo-name>
+git clone https://github.com/Swastisha/MYSQL-Database-Explorer-SQL-Query-Editor-AI-SQL-Agent-.git
+cd MYSQL-Database-Explorer-SQL-Query-Editor-AI-SQL-Agent-
+pip install -r requirements.txt
+```
 pip install -r requirements.txt
 ```
 
